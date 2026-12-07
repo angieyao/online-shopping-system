@@ -25,9 +25,7 @@ Licence URI: https://www.os-templates.com/template-terms
   <div class="wrapper row1">
     <header id="header" class="hoc clear"> 
       <!-- ################################################################################################ -->
-      <div id="logo" class="fl_left">
-        <h1><a href="index.html">Scented Candle</a></h1>
-      </div>
+      <?php $siteRoot = ''; include __DIR__ . '/includes/site-brand.php'; echo "\n"; ?>
       <nav id="mainav" class="fl_right">
         <ul class="clear">
           <li class="active"><a href="index.html">Home</a></li>
