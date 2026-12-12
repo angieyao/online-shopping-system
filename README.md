@@ -5,7 +5,7 @@
 
 ## Project Overview
 
-Repository name: `online shoppping system`.
+Repository name: `online shopping system`.
 
 This project demonstrates a small, database-backed shopping experience built with procedural PHP. Visitors can browse products and editorial content; members can register, sign in, manage a product list, post comments, and edit profile details.
 
