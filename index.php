@@ -37,16 +37,8 @@ Licence URI: https://www.os-templates.com/template-terms
 				<li ><a href="final_login.php">&nbsp;Login</a></li>
 				<?php 
 				}
-				else{ ?>
-					<li class="hassubs" style="color:#444444;">
-						<a><i class="fa fa-user-circle-o" style="font-size:24px;"></i>&nbsp;
-							Hi, <?php echo $_SESSION['name']; ?></a>
-						<ul>
-							<li><a href="member.php">會員管理</a></li> 
-							<li><a href="logout.php">登出</a></li>
-						</ul>
-					</li>
-				<?php 
+        else{
+          include __DIR__ . '/includes/site-account-menu.php';
 				} ?>
 		</li>
         </ul>
@@ -169,12 +161,7 @@ Licence URI: https://www.os-templates.com/template-terms
 </div>
 <!-- ################################################################################################ -->
 <div class="wrapper row5">
-  <div id="copyright" class="hoc clear"> 
-    <!-- ################################################################################################ -->
-    <p class="fl_left">Copyright &copy; 2018 - All Rights Reserved - <a href="#">Domain Name</a></p>
-    <p class="fl_right">Template by <a target="_blank" href="https://www.os-templates.com/" title="Free Website Templates">OS Templates</a></p>
-    <!-- ################################################################################################ -->
-  </div>
+  <?php include __DIR__ . '/includes/site-copyright.php'; echo "\n"; ?>
 </div>
 <!-- ################################################################################################ -->
 <a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
