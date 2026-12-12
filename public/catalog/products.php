@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/../../app/config/site.php';
 ?>
 
 <!DOCTYPE html>
@@ -13,17 +14,18 @@ Licence URI: https://www.os-templates.com/template-terms
 <html lang="">
 <!-- To declare your language - read more here: https://www.w3.org/International/questions/qa-html-language-declarations -->
 <head>
-<title>ScentedCandle</title>
+<title>Store</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link href="/assets/css/layout.css" rel="stylesheet" type="text/css" media="all">
+<base href="<?= htmlspecialchars(siteUrl(), ENT_QUOTES, 'UTF-8') ?>">
+<link href="assets/css/layout.css" rel="stylesheet" type="text/css" media="all">
 </head>
 <body id="top">
 <!-- ################################################################################################ -->
 <!-- ################################################################################################ -->
 <!-- ################################################################################################ -->
 <!-- Top Background Image Wrapper -->
-<div class="bgded overlay light" style="background-image:url('/assets/images/site/demo/backgrounds/1.jpg');">
+<div class="bgded overlay light" style="background-image:url('assets/images/site/demo/backgrounds/1.jpg');">
   <!-- ################################################################################################ -->
   <div class="wrapper row1">
     <header id="header" class="hoc clear"> 
@@ -31,16 +33,16 @@ Licence URI: https://www.os-templates.com/template-terms
 			<?php include __DIR__ . '/../../app/views/partials/site-brand.php'; echo "\n"; ?>
       <nav id="mainav" class="fl_right">
         <ul class="clear">
-		  <li><a href="/index.php">Home</a></li>
+		  <li><a href="index.php">Home</a></li>
         
-			  <li class="active"><a href="/catalog/products.php">Products</a></li>
+			  <li class="active"><a href="catalog/products.php">Products</a></li>
             
           </li>
-		  <li><a href="/list/index.php">List</a></li>
+		  <li><a href="list/index.php">List</a></li>
 		  <li>
 			<?php 
 				if(@!$_SESSION['login']){ ?>
-				<li class="hassubs" ><a href="/auth/login.php">&nbsp;Login</a></li>
+				<li class="hassubs" ><a href="auth/login.php">&nbsp;Login</a></li>
 				<?php 
 				}
 				else{
@@ -58,7 +60,7 @@ Licence URI: https://www.os-templates.com/template-terms
   <div id="breadcrumb" class="hoc clear"> 
     <!-- ################################################################################################ -->
     <ul>
-	<li><a href="/index.php">Home</a></li>
+	<li><a href="index.php">Home</a></li>
       <li><a href="#">Products</a></li>
 
     </ul>
@@ -87,12 +89,14 @@ Licence URI: https://www.os-templates.com/template-terms
     
 <?php
 			require_once __DIR__ . '/../../app/config/database.php';
-		$con = createDatabaseConnection();
-		if($con->connect_error){
-			die("Connection failed: ".$conn->connect_error);
+		$result = false;
+		try {
+			$con = createDatabaseConnection();
+			$result = $con->query("SELECT pName,pPrice,pImage FROM product");
+		} catch (Throwable $exception) {
+			$result = false;
 		}
-		 
-		$result = $con->query("SELECT pName,pPrice,pImage FROM product");
+		if ($result instanceof mysqli_result) {
 		echo "<table class='table table table-hover' border='1'  > 
 		<tr>
 		<th>商品名稱</th>
@@ -114,11 +118,12 @@ Licence URI: https://www.os-templates.com/template-terms
 		echo"<tr>";
 		echo "<td width='200'>" . $row[0] . "</td>";
 		echo "<td width='200'>" . $row[1] . "</td>";
-		echo "<td width='150'> <img src=\"/assets/images/pages/" . $imageFileName . "\" width=\"200\"></td>";
+		$imageUrl = siteUrl('/assets/images/pages/' . rawurlencode($imageFileName));
+		echo "<td width='150'> <img src=\"" . htmlspecialchars($imageUrl, ENT_QUOTES, 'UTF-8') . "\" width=\"200\"></td>";
 		if (@$_SESSION['login'] === true)
 		{
 			?>
-			<td style="vertical-align:middle;" ><button class="btn" type="submit" formmethod="get" onclick="location.href='/list/add.php?pName=<?=$row['pName']?>&pPrice=<?=$row['pPrice']?>&pNum=1'" >+</button></td></tr>
+			<td style="vertical-align:middle;" ><button class="btn" type="submit" formmethod="get" onclick="location.href='<?= htmlspecialchars(siteUrl('/list/add.php') . '?' . http_build_query(['pName' => $row['pName'], 'pPrice' => $row['pPrice'], 'pNum' => 1]), ENT_QUOTES, 'UTF-8') ?>'" >+</button></td></tr>
 		<?php
 		}
 		else
@@ -127,6 +132,9 @@ Licence URI: https://www.os-templates.com/template-terms
 		echo "</table>";
 			 
 		$con->close();
+		} else {
+			echo "<p role='status'>商品資料暫時無法載入，請確認本機資料庫設定後再試。</p>";
+		}
 	?>
 	   
       <div id="comments">
@@ -135,26 +143,27 @@ Licence URI: https://www.os-templates.com/template-terms
           
       <li> 
 		<article>
-		 <figure class="avatar"><img src="/assets/images/site/demo/avatar.png" alt=""></figure>
+		 <figure class="avatar"><img src="assets/images/site/demo/avatar.png" alt=""></figure>
 	<?php
-		$con = createDatabaseConnection();
-		if($con->connect_error){
-			die("Connection failed: ".$conn->connect_error);
+		$result = false;
+		try {
+			$con = createDatabaseConnection();
+			$result = $con->query("SELECT * FROM message");
+		} catch (Throwable $exception) {
+			$result = false;
 		}
-		 
-		$result = $con->query("SELECT * FROM message");
-		
-		while($row = mysqli_fetch_array($result))
-		{
-		 echo "<tr>";
-		 echo "<header>" ."By"." ".$row[1]. "</header>";
-		 echo "<td>" .$row[4] . "</td>";
-		 echo "<header>" . $row[3] . "</header>";
-		 echo "</tr>";
+		if ($result instanceof mysqli_result) {
+			while ($row = mysqli_fetch_array($result)) {
+				echo "<tr>";
+				echo "<header>" . "By" . " " . $row[1] . "</header>";
+				echo "<td>" . $row[4] . "</td>";
+				echo "<header>" . $row[3] . "</header>";
+				echo "</tr>";
+			}
+			$con->close();
+		} else {
+			echo "<p role='status'>留言暫時無法載入，請確認本機資料庫設定後再試。</p>";
 		}
-	
-			 
-		$con->close();
 	?>
 	  </article>
         </ul>
@@ -186,8 +195,8 @@ Licence URI: https://www.os-templates.com/template-terms
 <!-- ################################################################################################ -->
 <a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
 <!-- JAVASCRIPTS -->
-<script src="/assets/vendor/jquery-3.2.1.min.js"></script>
-<script src="/assets/js/back-to-top.js"></script>
-<script src="/assets/js/mobile-menu.js"></script>
+<script src="assets/vendor/jquery-3.2.1.min.js"></script>
+<script src="assets/js/back-to-top.js"></script>
+<script src="assets/js/mobile-menu.js"></script>
 </body>
 </html>

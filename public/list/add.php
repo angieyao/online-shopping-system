@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../app/config/site.php';
 	session_start();
 	$cID = $_SESSION['cID'];
 	$pName = $_GET['pName'];
@@ -27,5 +28,5 @@
 
 	$con->query($wsql);
 
-	header("Location: /catalog/products.php");
+	header('Location: ' . siteUrl('/catalog/products.php'));
 ?>

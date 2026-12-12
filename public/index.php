@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/../app/config/site.php';
 ?>
 <!DOCTYPE html>
 <!--
@@ -12,15 +13,16 @@ Licence URI: https://www.os-templates.com/template-terms
 <html lang="">
 <!-- To declare your language - read more here: https://www.w3.org/International/questions/qa-html-language-declarations -->
 <head>
-<title>ScentedCandle</title>
+<title>Store</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link href="/assets/css/layout.css" rel="stylesheet" type="text/css" media="all">
+<base href="<?= htmlspecialchars(siteUrl(), ENT_QUOTES, 'UTF-8') ?>">
+<link href="assets/css/layout.css" rel="stylesheet" type="text/css" media="all">
 </head>
 <body id="top">
 <!-- ################################################################################################ -->
 <!-- Top Background Image Wrapper -->
-<div class="bgded overlay light" style="background-image:url('/assets/images/site/demo/backgrounds/1.jpg');">
+<div class="bgded overlay light" style="background-image:url('assets/images/site/demo/backgrounds/1.jpg');">
   <!-- ################################################################################################ -->
   <div class="wrapper row1">
     <header id="header" class="hoc clear"> 
@@ -28,13 +30,13 @@ Licence URI: https://www.os-templates.com/template-terms
       <?php include __DIR__ . '/../app/views/partials/site-brand.php'; echo "\n"; ?>
       <nav id="mainav" class="fl_right">
         <ul class="clear">
-          <li class="active"><a href="/index.php">Home</a></li>
-          <li><a href="/catalog/products.php">Products</a></li>
-          <li><a href="/list/index.php">LISt</a></li>
+          <li class="active"><a href="index.php">Home</a></li>
+          <li><a href="catalog/products.php">Products</a></li>
+          <li><a href="list/index.php">LISt</a></li>
 		  <li>
 			<?php 
 				if(@!$_SESSION['login']){ ?>
-				<li ><a href="/auth/login.php">&nbsp;Login</a></li>
+				<li ><a href="auth/login.php">&nbsp;Login</a></li>
 				<?php 
 				}
         else{
@@ -86,12 +88,12 @@ Licence URI: https://www.os-templates.com/template-terms
     <!-- ################################################################################################ -->
     <figure id="introblocks">
       <ul class="nospace group">
-        <li class="one_third first"><img src="/assets/images/site/demo/h1.jpg" alt=""></li>
-        <li class="one_third"><img src="/assets/images/site/demo/h2.jpg" alt=""></li>
-        <li class="one_third"><img src="/assets/images/site/demo/h3.jpg" alt=""></li>
+        <li class="one_third first"><img src="assets/images/site/demo/h1.jpg" alt=""></li>
+        <li class="one_third"><img src="assets/images/site/demo/h2.jpg" alt=""></li>
+        <li class="one_third"><img src="assets/images/site/demo/h3.jpg" alt=""></li>
       </ul>
     </figure>
-    <p class="center"><a class="btn" href="/catalog/products.php">products</a></p>
+    <p class="center"><a class="btn" href="catalog/products.php">products</a></p>
     <!-- ################################################################################################ -->
   </div>
 </div>
@@ -103,7 +105,7 @@ Licence URI: https://www.os-templates.com/template-terms
     <!-- main body -->
     <!-- ################################################################################################ -->
     <article class="group btmspace-80">
-      <div class="two_third first"><img class="borderedbox inspace-10" src="/assets/images/site/demo/a.jpg" alt=""></div>
+      <div class="two_third first"><img class="borderedbox inspace-10" src="assets/images/site/demo/a.jpg" alt=""></div>
       <div class="one_third">
         <h6 class="heading">10/10 年末贈禮指南：從同事、朋友到家人的精選禮物清單，展現你的個人好品味！</h6>
         <ul class="nospace meta">
@@ -121,7 +123,7 @@ Licence URI: https://www.os-templates.com/template-terms
     <!-- ################################################################################################ -->
     <ul class="nospace group overview">
       <li class="one_third">
-        <article><img src="/assets/images/site/demo/a1.jpg" alt="">
+        <article><img src="assets/images/site/demo/a1.jpg" alt="">
           <h6 class="heading">7個行家精選香氛蠟燭：秋冬一同燃起微光，打造專屬溫潤暖意空間！</h6>
           <ul class="nospace meta">
             <li><i class="fa fa-user"></i> Winnie Tseng</li>
@@ -132,7 +134,7 @@ Licence URI: https://www.os-templates.com/template-terms
         </article>
       </li>
       <li class="one_third">
-        <article><img src="/assets/images/site/demo/a2.jpg" alt="">
+        <article><img src="assets/images/site/demo/a2.jpg" alt="">
           <h6 class="heading">打造質感辦公空間：5個品味佈置秘訣，藏⾝於忙碌間的世外桃源</h6>
           <ul class="nospace meta">
             <li><i class="fa fa-user"></i> Jin Huang</li>
@@ -143,7 +145,7 @@ Licence URI: https://www.os-templates.com/template-terms
         </article>
       </li>
       <li class="one_third">
-        <article><img src="/assets/images/site/demo/a3.jpg" alt="">
+        <article><img src="assets/images/site/demo/a3.jpg" alt="">
           <h6 class="heading">居家儀式感指南：4種營造時髦生活Tips</h6>
           <ul class="nospace meta">
             <li><i class="fa fa-user"></i> Pan</li>
@@ -166,9 +168,9 @@ Licence URI: https://www.os-templates.com/template-terms
 <!-- ################################################################################################ -->
 <a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
 <!-- JAVASCRIPTS -->
-<script src="/assets/vendor/jquery-3.2.1.min.js"></script>
-<script src="/assets/js/back-to-top.js"></script>
-<script src="/assets/js/mobile-menu.js"></script>
-<script src="/assets/vendor/jquery.flexslider-2.6.4.min.js"></script>
+<script src="assets/vendor/jquery-3.2.1.min.js"></script>
+<script src="assets/js/back-to-top.js"></script>
+<script src="assets/js/mobile-menu.js"></script>
+<script src="assets/vendor/jquery.flexslider-2.6.4.min.js"></script>
 </body>
 </html>

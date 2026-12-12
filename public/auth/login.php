@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/../../app/config/site.php';
 ?>
 
 <!DOCTYPE html>
@@ -13,10 +14,11 @@ Licence URI: https://www.os-templates.com/template-terms
 <html lang="">
 <!-- To declare your language - read more here: https://www.w3.org/International/questions/qa-html-language-declarations -->
 <head>
-<title>ScentedCandle</title>
+<title>Store</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link href="/assets/css/layout.css" rel="stylesheet" type="text/css" media="all">
+<base href="<?= htmlspecialchars(siteUrl(), ENT_QUOTES, 'UTF-8') ?>">
+<link href="assets/css/layout.css" rel="stylesheet" type="text/css" media="all">
 </head>
 <body id="top">
 <!-- ################################################################################################ -->
@@ -29,13 +31,13 @@ Licence URI: https://www.os-templates.com/template-terms
       <?php include __DIR__ . '/../../app/views/partials/site-brand.php'; echo "\n"; ?>
       <nav id="mainav" class="fl_right">
         <ul class="clear">
-          <li><a href="/index.php">Home</a></li>
+          <li><a href="index.php">Home</a></li>
           <li><a href="#">Products</a></li>
-          <li><a href="/list/index.php">LIST</a></li>
+          <li><a href="list/index.php">LIST</a></li>
 		  <li>
 			<?php 
 				if(@!$_SESSION['login']){ ?>
-				<li class="active" ><a href="/auth/login.php">&nbsp;Login</a></li>
+				<li class="active" ><a href="auth/login.php">&nbsp;Login</a></li>
 				<?php 
 				}
 				else{ ?>
@@ -43,7 +45,7 @@ Licence URI: https://www.os-templates.com/template-terms
 						<a><i class="fa fa-user-circle-o" style="font-size:24px;"></i>&nbsp;
 							Hi, <?php echo $_SESSION['name']; ?></a>
 						<ul>
-<li><a href="/auth/logout.php">登出</a></li>
+<li><a href="auth/logout.php">登出</a></li>
 						</ul>
 					</li>
 				<?php 
@@ -58,19 +60,22 @@ Licence URI: https://www.os-templates.com/template-terms
  
 <?php
   require_once __DIR__ . '/../../app/config/database.php';
-  $con = createDatabaseConnection();
   $sql = "SELECT * FROM account";
-  if ($con->connect_error){
-    die("Connection failed: " . $conn->connect_error);
-  }
-  $result = $con->query($sql);
+  $result = null;
   $msg = '';
-  if (isset($_POST['login']) && !empty($_POST['account']) && !empty($_POST['password'])) {
+  try {
+    $con = createDatabaseConnection();
+    $result = $con->query($sql);
+  } catch (Throwable $exception) {
+    $msg = '目前無法使用資料庫，請確認本機資料庫設定後再試。';
+  }
+  if ($result instanceof mysqli_result && isset($_POST['login']) && !empty($_POST['account']) && !empty($_POST['password'])) {
 
     $account = $_POST['account'];
     $password = $_POST['password'];
     
-    while($row = $result->fetch_assoc()){ // 一直撈
+
+    while ($row = $result->fetch_assoc()) {
       if($account == $row["account"] && $password == $row["password"]){
         $_SESSION['cID'] = $row['cID'];
         $_SESSION['login'] = true;
@@ -82,10 +87,12 @@ Licence URI: https://www.os-templates.com/template-terms
       }
     }
     if(@$_SESSION['login'])
-				header("Location: /list/index.php");
+				header('Location: ' . siteUrl('/list/index.php'));
 			$msg = "Wrong account or password";
   }
-  $con->close();
+  if (isset($con) && $con instanceof mysqli) {
+    $con->close();
+  }
 ?>
 
   <div id="pageintro" class="hoc clear">
@@ -107,7 +114,7 @@ Licence URI: https://www.os-templates.com/template-terms
                <div align="center"><button class = "btn btn-primary" type = "submit" 
                   name = "login"  style="width:30%;height:40px;">Login</button></div><br>
                <div align="center"><input type ="button" class = "btn btn-lg btn-info btn-block" 
-                onclick="javascript:location.href='/auth/register.php'" value="Register" style="width:30%;height:40px;"></input></div>
+                onclick="javascript:location.href='<?= htmlspecialchars(siteUrl('/auth/register.php'), ENT_QUOTES, 'UTF-8') ?>'" value="Register" style="width:30%;height:40px;"></input></div>
                </form>
          </div>
   </div>
@@ -119,9 +126,9 @@ Licence URI: https://www.os-templates.com/template-terms
 <!-- ################################################################################################ -->
 <a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
 <!-- JAVASCRIPTS -->
-<script src="/assets/vendor/jquery-3.2.1.min.js"></script>
-<script src="/assets/js/back-to-top.js"></script>
-<script src="/assets/js/mobile-menu.js"></script>
-<script src="/assets/vendor/jquery.flexslider-2.6.4.min.js"></script>
+<script src="assets/vendor/jquery-3.2.1.min.js"></script>
+<script src="assets/js/back-to-top.js"></script>
+<script src="assets/js/mobile-menu.js"></script>
+<script src="assets/vendor/jquery.flexslider-2.6.4.min.js"></script>
 </body>
 </html>

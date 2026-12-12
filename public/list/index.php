@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/../../app/config/site.php';
 ?>
 
 <!DOCTYPE html>
@@ -7,12 +8,12 @@ session_start();
 <?php
 if(@!$_SESSION['login']){ ?>
 	<script language="javascript">alert('請先登入會員!');</script>
-	<script language="javascript">location.href="/auth/login.php"</script>
+	<script language="javascript">location.href="<?= htmlspecialchars(siteUrl('/auth/login.php'), ENT_QUOTES, 'UTF-8') ?>"</script>
 <?php
 }
 /*if(@count($row['pName'])<=1){ ?>
 	<script language="javascript">alert('購物車內無商品!');</script>
-	<script language="javascript">location.href="/catalog/products.php"</script>*/
+	<script language="javascript">location.href="<?= htmlspecialchars(siteUrl('/catalog/products.php'), ENT_QUOTES, 'UTF-8') ?>"</script>*/
 ?>
 <!--
 Template Name: Skaxis
@@ -24,17 +25,18 @@ Licence URI: https://www.os-templates.com/template-terms
 <html lang="">
 <!-- To declare your language - read more here: https://www.w3.org/International/questions/qa-html-language-declarations -->
 <head>
-<title>ScentedCandle</title>
+<title>Store</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link href="/assets/css/layout.css" rel="stylesheet" type="text/css" media="all">
+<base href="<?= htmlspecialchars(siteUrl(), ENT_QUOTES, 'UTF-8') ?>">
+<link href="assets/css/layout.css" rel="stylesheet" type="text/css" media="all">
 </head>
 <body id="top">
 <!-- ################################################################################################ -->
 <!-- ################################################################################################ -->
 <!-- ################################################################################################ -->
 <!-- Top Background Image Wrapper -->
-<div class="bgded overlay light" style="background-image:url('/assets/images/site/demo/backgrounds/1.jpg');">
+<div class="bgded overlay light" style="background-image:url('assets/images/site/demo/backgrounds/1.jpg');">
   <!-- ################################################################################################ -->
   <div class="wrapper row1">
     <header id="header" class="hoc clear"> 
@@ -42,16 +44,16 @@ Licence URI: https://www.os-templates.com/template-terms
 			<?php include __DIR__ . '/../../app/views/partials/site-brand.php'; echo "\n"; ?>
       <nav id="mainav" class="fl_right">
         <ul class="clear">
-		  <li><a href="/index.php">Home</a></li>
+		  <li><a href="index.php">Home</a></li>
         
-			  <li ><a href="/catalog/products.php">Products</a></li>
+			  <li ><a href="catalog/products.php">Products</a></li>
             
           </li>
          <li class="active"><a href="#">List</a></li>
 		  		  <li>
 		<?php 
 				if(@!$_SESSION['login']){ ?>
-				<li class="hassubs" ><a href="/auth/login.php">&nbsp;Login</a></li>
+				<li class="hassubs" ><a href="auth/login.php">&nbsp;Login</a></li>
 				<?php 
 				}
 				else{
@@ -69,7 +71,7 @@ Licence URI: https://www.os-templates.com/template-terms
   <div id="breadcrumb" class="hoc clear"> 
     <!-- ################################################################################################ -->
     <ul>
-	<li><a href="/index.php">Home</a></li>
+	<li><a href="index.php">Home</a></li>
       <li><a href="#">List</a></li>
 
     </ul>
@@ -110,7 +112,7 @@ Licence URI: https://www.os-templates.com/template-terms
 					}
 				}
 			?>
-	<form action="/list/index.php" method="post">
+	<form action="list/index.php" method="post">
 	<?php
 		$con = createDatabaseConnection();
 		if($con->connect_error){
@@ -236,8 +238,8 @@ Licence URI: https://www.os-templates.com/template-terms
 <!-- ################################################################################################ -->
 <a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
 <!-- JAVASCRIPTS -->
-<script src="/assets/vendor/jquery-3.2.1.min.js"></script>
-<script src="/assets/js/back-to-top.js"></script>
-<script src="/assets/js/mobile-menu.js"></script>
+<script src="assets/vendor/jquery-3.2.1.min.js"></script>
+<script src="assets/js/back-to-top.js"></script>
+<script src="assets/js/mobile-menu.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-USE `project2`;
+USE `DATA_DB`;
 SET NAMES utf8mb4;
 
 INSERT INTO `product` (`pID`, `pName`, `pPrice`, `pImage`) VALUES

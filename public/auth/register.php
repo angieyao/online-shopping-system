@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/../../app/config/site.php';
 ?>
 
 <!DOCTYPE html>
@@ -14,10 +15,11 @@ Licence URI: https://www.os-templates.com/template-terms
 <style type="text/css"></style>
 <!-- To declare your language - read more here: https://www.w3.org/International/questions/qa-html-language-declarations -->
 <head>
-<title>ScentedCandle</title>
+<title>Store</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link href="/assets/css/layout.css" rel="stylesheet" type="text/css" media="all">
+<base href="<?= htmlspecialchars(siteUrl(), ENT_QUOTES, 'UTF-8') ?>">
+<link href="assets/css/layout.css" rel="stylesheet" type="text/css" media="all">
 </head>
 <body id="top">
 <!-- ################################################################################################ -->
@@ -30,10 +32,10 @@ Licence URI: https://www.os-templates.com/template-terms
       <?php include __DIR__ . '/../../app/views/partials/site-brand.php'; echo "\n"; ?>
       <nav id="mainav" class="fl_right">
         <ul class="clear">
-          <li><a href="/index.php">Home</a></li>
-          <li><a href="/catalog/products.php">Products</a></li>
-		  <li><a href="/list/index.php">List</a></li>
-          <li><a href="/auth/login.php">LOG IN</a></li>
+          <li><a href="index.php">Home</a></li>
+          <li><a href="catalog/products.php">Products</a></li>
+		  <li><a href="list/index.php">List</a></li>
+          <li><a href="auth/login.php">LOG IN</a></li>
         </ul>
       </nav>
       <!-- ################################################################################################ -->
@@ -78,7 +80,7 @@ Licence URI: https://www.os-templates.com/template-terms
 
 					    $msg = "Hi $name, 您已成功加入會員, 請重新登入!";?>
 	            	<script language="javascript"> alert('<?=$msg?>');</script>
-<script language="javascript">location.href="/auth/login.php";</script>
+<script language="javascript">location.href="<?= htmlspecialchars(siteUrl('/auth/login.php'), ENT_QUOTES, 'UTF-8') ?>";</script>
 	              <?php 
 	          }
 	      }
@@ -132,9 +134,9 @@ Licence URI: https://www.os-templates.com/template-terms
 <!-- ################################################################################################ -->
 <a id="backtotop" href="#top"><i class="fa fa-chevron-up"></i></a>
 <!-- JAVASCRIPTS -->
-<script src="/assets/vendor/jquery-3.2.1.min.js"></script>
-<script src="/assets/js/back-to-top.js"></script>
-<script src="/assets/js/mobile-menu.js"></script>
-<script src="/assets/vendor/jquery.flexslider-2.6.4.min.js"></script>
+<script src="assets/vendor/jquery-3.2.1.min.js"></script>
+<script src="assets/js/back-to-top.js"></script>
+<script src="assets/js/mobile-menu.js"></script>
+<script src="assets/vendor/jquery.flexslider-2.6.4.min.js"></script>
 </body>
 </html>

@@ -1,9 +1,11 @@
 <div align="center">
-  <h1>Scented Candle</h1>
+  <h1>Store</h1>
   <p>A server-rendered PHP and MySQL storefront for browsing scented candles, maintaining a member list, and posting comments.</p>
 </div>
 
 ## Project Overview
+
+Repository name: `online shoppping system`.
 
 This project demonstrates a small, database-backed shopping experience built with procedural PHP. Visitors can browse products and editorial content; members can register, sign in, manage a product list, post comments, and edit profile details.
 
@@ -20,8 +22,8 @@ The current application does not implement checkout, payment processing, or a JS
 
 ## Technology
 
-- PHP with the `mysqli` extension.
-- MySQL; the schema and local demo fixtures are in `database/`.
+- PHP 8.3 with the `mysqli` extension.
+- MySQL 8.0; the schema and local demo fixtures are in `database/`.
 - HTML, CSS, and JavaScript, with jQuery 3.2.1, FlexSlider 2.6.4, and Font Awesome 4.7.0.
 - PHP's built-in development server for local use.
 
@@ -33,7 +35,7 @@ flowchart LR
     Browser --> Assets["public/assets static files"]
     Routes --> Partials["app/views/partials"]
     Routes --> DbConfig["app/config/database.php"]
-    DbConfig --> MySQL[("MySQL project2")]
+    DbConfig --> MySQL[("MySQL DATA_DB")]
     Routes -->|HTML response| Browser
 ```
 
@@ -41,34 +43,15 @@ Each PHP page handles its own request and rendering. Shared navigation and foote
 
 ## Run Locally
 
-Prerequisites: PHP with `mysqli`, MySQL, and the MySQL command-line client.
+Prerequisites: MAMP with PHP 8.3 and MySQL 8.0, with the `mysqli` extension enabled.
 
-1. Copy `.env.example` to `.env` and set `DB_HOST`, `DB_USER`, and `DB_PASSWORD` for a dedicated local MySQL account. Keep `DB_NAME=project2`; the schema creates and selects that database.
+1. Copy `.env.example` to `.env` and set the local connection values. The app reads this file automatically; process environment variables take precedence. Keep `.env` private (it is ignored by Git). The expected MAMP defaults are `DB_HOST=127.0.0.1`, `DB_PORT=8889`, and `DB_NAME=DATA_DB`.
 
-2. Load those variables into the shell running PHP:
+2. Configure MAMP's Apache port as `8888`, map `/online-shopping-system` to this repository's `public/` directory, and select PHP 8.3. The app's `APP_BASE_PATH` defaults to `/online-shopping-system`; change it in `.env` if your URL path differs.
 
-   ```sh
-   set -a
-   source .env
-   set +a
-   ```
+3. Open <http://127.0.0.1:8888/online-shopping-system>. The homepage does not require database reads; catalog and account features need the `DATA_DB` schema.
 
-3. Import the schema and synthetic demo data. The MySQL client prompts for the database user's password:
-
-   ```sh
-   mysql --host="$DB_HOST" --user="$DB_USER" --password < database/schema.sql
-   mysql --host="$DB_HOST" --user="$DB_USER" --password < database/seed.sql
-   ```
-
-4. Start the server from the repository root:
-
-   ```sh
-   php -S 127.0.0.1:8000 -t public
-   ```
-
-5. Open <http://127.0.0.1:8000>. The synthetic seed includes the local demo account `demo_member` with password `demo-only`; use it only in an isolated local database.
-
-The PHP process must inherit the environment variables. PHP does not load `.env` files automatically. Never use a production or shared database for this demo.
+Only import `database/schema.sql` and `database/seed.sql` into a new, empty local database. The schema does not drop existing tables, but it is not an upgrade script; re-importing the seed can duplicate records. Do not import either file into a database containing data you need to keep. The synthetic seed includes the local demo account `demo_member` with password `demo-only`; use it only in an isolated local database.
 
 ## Structure
 
@@ -94,7 +77,7 @@ public/
 ## Design Decisions and Tradeoffs
 
 - The existing procedural PHP model is retained rather than introducing a framework or ORM. This keeps the original request flow visible, but leaves request handling, SQL, and HTML closely coupled.
-- A shared connection factory removes per-page credentials while preserving the existing `mysqli` query flow. Credentials are supplied by the process environment; `.env.example` is only a template.
+- A shared connection factory reads MAMP connection settings from the ignored local `.env` file (or process environment), includes the configured port, and sets the connection character set to `utf8mb4`. The checked-in `.env.example` is only a template.
 - Product image records store filenames because the existing database column is limited to 20 characters. The catalog page resolves those filenames under `public/assets/images/pages/`.
 - The SQL schema and seed data are separate. The seed contains synthetic member, list, and comment records; its demo password is intentionally for local demonstration only.
 
