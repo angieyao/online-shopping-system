@@ -35,7 +35,7 @@ flowchart LR
     Browser --> Assets["public/assets static files"]
     Routes --> Partials["app/views/partials"]
     Routes --> DbConfig["app/config/database.php"]
-    DbConfig --> MySQL[("MySQL DATA_DB")]
+    DbConfig --> MySQL[(MySQL DATA_DB)]
     Routes -->|HTML response| Browser
 ```
 
@@ -48,6 +48,20 @@ Prerequisites: MAMP with PHP 8.3 and MySQL 8.0, with the `mysqli` extension enab
 1. Copy `.env.example` to `.env` and set the local connection values. The app reads this file automatically; process environment variables take precedence. Keep `.env` private (it is ignored by Git). The expected MAMP defaults are `DB_HOST=127.0.0.1`, `DB_PORT=8889`, and `DB_NAME=DATA_DB`.
 
 2. Configure MAMP's Apache port as `8888`, map `/online-shopping-system` to this repository's `public/` directory, and select PHP 8.3. The app's `APP_BASE_PATH` defaults to `/online-shopping-system`; change it in `.env` if your URL path differs.
+
+   The current MAMP Apache alias is configured in `/Applications/MAMP/conf/apache/httpd.conf`:
+
+   ```apache
+   Alias /online-shopping-system "/Users/angieyao/Documents/online-shopping-system/public"
+
+   <Directory "/Users/angieyao/Documents/online-shopping-system/public">
+       Options Indexes MultiViews
+       AllowOverride All
+       Require all granted
+   </Directory>
+   ```
+
+   After changing this file, validate it with `httpd -t` and reload Apache with `httpd -k graceful`.
 
 3. Open <http://127.0.0.1:8888/online-shopping-system>. The homepage does not require database reads; catalog and account features need the `DATA_DB` schema.
 
