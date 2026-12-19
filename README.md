@@ -111,7 +111,7 @@ Database-backed workflows require a disposable local MySQL database and should b
 - Several queries interpolate request or session values instead of using prepared statements; database content is not consistently escaped before HTML output.
 - Server-side authorization and CSRF protections are incomplete. Do not expose this project to untrusted users or the public internet.
 - Product additions accept product values from the request, and comments are read as one site-wide list rather than being associated with a product.
-- Earlier Git history contains database credentials and personal-data samples from the original SQL dump. Current seed data is synthetic, but the history has not been rewritten; treat old credentials as exposed and rotate them if they were valid.
+- Repository history was rewritten to remove original database credentials and personal-data samples. Treat any old credentials as exposed and rotate them if they were ever valid.
 - The codebase has no automated regression suite. Database workflows still require manual verification.
 
 ## Screenshots
@@ -123,9 +123,5 @@ Database-backed workflows require a disposable local MySQL database and should b
 ### Product Catalog
 
 ![Product catalog](docs/portfolio/screenshots/products.jpg)
-
-### Member List
-
-![Member list](docs/portfolio/screenshots/list_1.jpg)
 
 More existing captures are available in [`docs/portfolio/screenshots/`](docs/portfolio/screenshots/).
